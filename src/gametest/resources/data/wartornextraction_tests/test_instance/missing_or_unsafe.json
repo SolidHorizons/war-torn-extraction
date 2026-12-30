@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "function": "wartornextraction_tests:missing_or_unsafe",
+  "environment": "minecraft:default",
+  "structure": "wartornextraction_tests:empty",
+  "max_ticks": 200,
+  "required": true
+}

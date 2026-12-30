@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "wartornmedical:gauze",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:bandage",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:di_bandage",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:splint",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:painkillers",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:tourniquet",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:antibiotic",
+      "required": false
+    },
+    {
+      "id": "wartornmedical:medkit",
+      "required": false
+    }
+  ]
+}

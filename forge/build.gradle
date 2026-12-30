@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '7.0.42'
+}
+apply from: rootProject.file('gradle/shared.gradle')
+minecraft {
+    runs {
+        configureEach {
+            workingDir = layout.projectDirectory.dir('run')
+            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
+            systemProperty 'forge.enabledGameTestNamespaces', rootProject.mod_id + '_tests'
+            if (rootProject.hasProperty('guideCheck')) systemProperty 'wartorn.guideCheck', 'true'
+            if (rootProject.hasProperty('guideWorld')) {
+                systemProperty 'wartorn.guideWorld', 'true'
+                workingDir = layout.projectDirectory.dir("build/guidecheck")
+            }
+            systemProperty 'wartorn.requireCompanions', (rootProject.hasProperty('stimsProject') && rootProject.hasProperty('companionProject')).toString()
+        }
+        register('client')
+        register('server') { args '--nogui' }
+        register('gameTestServer')
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+}
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${rootProject.minecraft_version}-${rootProject.forge_version}")
+    annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+}

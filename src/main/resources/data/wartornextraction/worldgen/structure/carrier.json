@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "carrier",
+  "biomes": "#wartornextraction:has_structure/carrier",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

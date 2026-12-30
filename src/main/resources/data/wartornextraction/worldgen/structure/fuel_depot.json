@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "fuel_depot",
+  "biomes": "#wartornextraction:has_structure/fuel_depot",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

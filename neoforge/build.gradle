@@ -1,0 +1,26 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+apply from: rootProject.file('gradle/shared.gradle')
+neoForge {
+    version = rootProject.neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer { type = 'gameTestServer' }
+        configureEach {
+            systemProperty 'neoforge.enabledGameTestNamespaces', rootProject.mod_id + '_tests'
+            if (rootProject.hasProperty('guideCheck')) systemProperty 'wartorn.guideCheck', 'true'
+            if (rootProject.hasProperty('guideWorld')) {
+                systemProperty 'wartorn.guideWorld', 'true'
+                gameDirectory = layout.projectDirectory.dir("build/guidecheck")
+            }
+            systemProperty 'wartorn.requireCompanions', (rootProject.hasProperty('stimsProject') && rootProject.hasProperty('companionProject')).toString()
+        }
+    }
+    mods {
+        "${rootProject.mod_id}" { sourceSet(sourceSets.main) }
+    }
+}

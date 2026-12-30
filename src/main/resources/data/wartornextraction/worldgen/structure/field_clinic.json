@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "field_clinic",
+  "biomes": "#wartornextraction:has_structure/field_clinic",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

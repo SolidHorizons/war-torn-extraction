@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "garrison",
+  "biomes": "#wartornextraction:has_structure/garrison",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "stims:propital_injector",
+      "required": false
+    },
+    {
+      "id": "stims:etg_c_injector",
+      "required": false
+    },
+    {
+      "id": "stims:morphine_injector",
+      "required": false
+    },
+    {
+      "id": "stims:sj_six_injector",
+      "required": false
+    },
+    {
+      "id": "stims:xtg_twelve_injector",
+      "required": false
+    }
+  ]
+}

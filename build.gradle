@@ -1,0 +1,3 @@
+plugins { id 'base' }
+tasks.named('assemble') { dependsOn ':forge:assemble', ':neoforge:assemble' }
+tasks.named('check') { dependsOn ':forge:check', ':neoforge:check' }

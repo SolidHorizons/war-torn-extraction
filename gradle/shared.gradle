@@ -1,0 +1,57 @@
+version = rootProject.mod_version
+group = rootProject.mod_group_id
+base { archivesName = "${rootProject.mod_id}-${project.name}-${rootProject.minecraft_version}" }
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+sourceSets {
+    main {
+        java.setSrcDirs([rootProject.file('src/main/java'), rootProject.file("src/${project.name}/java")])
+        resources.setSrcDirs([rootProject.file('src/main/resources'), rootProject.file("src/${project.name}/resources")])
+    }
+    test {
+        java.setSrcDirs([rootProject.file('src/test/java')])
+        resources.setSrcDirs([rootProject.file('src/test/resources')])
+    }
+}
+if (rootProject.hasProperty('gameTests')) {
+    layout.buildDirectory = rootProject.layout.projectDirectory.dir("build/gametest/${project.name}")
+    sourceSets.main.java.srcDirs(rootProject.file('src/gametest/java'), rootProject.file("src/gametest/${project.name}/java"))
+    sourceSets.main.resources.srcDir(rootProject.file('src/gametest/resources'))
+}
+repositories { mavenCentral() }
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    if (rootProject.hasProperty('companionJar')) {
+        runtimeOnly files(rootProject.property('companionJar'))
+    }
+    for (def key in ['companionProject', 'stimsProject']) {
+        if (!rootProject.hasProperty(key)) continue
+        runtimeOnly fileTree("${rootProject.property(key)}/${project.name}/build/libs") {
+            include '*.jar'
+            exclude '*-sources.jar'
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    testLogging { events 'failed', 'skipped' }
+}
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+tasks.named('processResources', ProcessResources) {
+    def metadata = [mod_id: rootProject.mod_id, mod_name: rootProject.mod_name,
+        mod_version: rootProject.mod_version, mod_license: rootProject.mod_license,
+        mod_authors: rootProject.mod_authors, mod_description: rootProject.mod_description,
+        minecraft_version_range: rootProject.minecraft_version_range,
+        forge_version: rootProject.forge_version, neo_version: rootProject.neo_version,
+        test_mod_metadata: rootProject.hasProperty('gameTests') ? "\n[[mods]]\nmodId=\"${rootProject.mod_id}_tests\"\nversion=\"${rootProject.mod_version}\"\ndisplayName=\"Development regression tests\"\n" : '']
+    inputs.properties(metadata)
+    filesMatching(['META-INF/mods.toml', 'META-INF/neoforge.mods.toml']) { expand(metadata) }
+}

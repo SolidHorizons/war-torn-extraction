@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 26470517,
+    "spacing": 96,
+    "separation": 48
+  },
+  "structures": [
+    {
+      "structure": "wartornextraction:airbase",
+      "weight": 2
+    },
+    {
+      "structure": "wartornextraction:garrison",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:carrier",
+      "weight": 1
+    }
+  ]
+}

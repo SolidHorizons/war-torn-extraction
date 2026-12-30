@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "crash_site",
+  "biomes": "#wartornextraction:has_structure/crash_site",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

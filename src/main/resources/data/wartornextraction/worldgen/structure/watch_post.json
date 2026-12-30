@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "watch_post",
+  "biomes": "#wartornextraction:has_structure/watch_post",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

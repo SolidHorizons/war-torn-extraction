@@ -1,0 +1,14 @@
+{
+  "values": [
+    "wartornextraction:checkpoint",
+    "wartornextraction:field_clinic",
+    "wartornextraction:crash_site",
+    "wartornextraction:relay",
+    "wartornextraction:fuel_depot",
+    "wartornextraction:convoy",
+    "wartornextraction:watch_post",
+    "wartornextraction:artillery",
+    "wartornextraction:supply_yard",
+    "wartornextraction:bunker"
+  ]
+}

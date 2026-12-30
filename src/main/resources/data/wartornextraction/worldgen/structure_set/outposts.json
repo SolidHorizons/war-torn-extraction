@@ -1,0 +1,54 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 12968401,
+    "spacing": 42,
+    "separation": 22,
+    "exclusion_zone": {
+      "other_set": "wartornextraction:military_sites",
+      "chunk_count": 12
+    }
+  },
+  "structures": [
+    {
+      "structure": "wartornextraction:checkpoint",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:field_clinic",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:crash_site",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:relay",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:fuel_depot",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:convoy",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:watch_post",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:artillery",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:supply_yard",
+      "weight": 1
+    },
+    {
+      "structure": "wartornextraction:bunker",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "wartornextraction:block/radio",
+  "textures": {
+    "signal": "minecraft:block/light_blue_concrete",
+    "trim": "minecraft:block/copper_block"
+  }
+}

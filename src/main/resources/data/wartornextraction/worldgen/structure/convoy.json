@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "convoy",
+  "biomes": "#wartornextraction:has_structure/convoy",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

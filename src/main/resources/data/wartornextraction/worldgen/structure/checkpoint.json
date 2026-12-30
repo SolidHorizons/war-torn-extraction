@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "checkpoint",
+  "biomes": "#wartornextraction:has_structure/checkpoint",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

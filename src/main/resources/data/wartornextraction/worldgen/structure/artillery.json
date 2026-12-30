@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "artillery",
+  "biomes": "#wartornextraction:has_structure/artillery",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

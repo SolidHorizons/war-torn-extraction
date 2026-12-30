@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "bunker",
+  "biomes": "#wartornextraction:has_structure/bunker",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}

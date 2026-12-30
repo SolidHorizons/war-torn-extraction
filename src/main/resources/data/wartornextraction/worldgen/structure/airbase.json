@@ -1,0 +1,7 @@
+{
+  "type": "wartornextraction:military_site",
+  "site": "airbase",
+  "biomes": "#wartornextraction:has_structure/airbase",
+  "step": "top_layer_modification",
+  "spawn_overrides": {}
+}
